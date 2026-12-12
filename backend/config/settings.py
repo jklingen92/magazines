@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'accounts',
+    'payments',
 ]
 
 MIDDLEWARE = [
@@ -133,3 +134,6 @@ REST_FRAMEWORK = {
 
 # Vite dev server origin (the dev server also proxies /api, so cookies stay same-origin).
 CSRF_TRUSTED_ORIGINS = ['http://localhost:5173']
+
+# Dotted path to the PaymentProvider implementation; see payments.get_provider().
+PAYMENT_PROVIDER = 'payments.fake.FakeProvider'
