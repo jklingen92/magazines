@@ -35,6 +35,9 @@ python manage.py runserver
 API runs on http://localhost:8000 (`/api/auth/{csrf,register,login,logout,me}/`).
 Optional: `python manage.py createsuperuser` for `/admin/`.
 
+Demo data (publishers, magazines, user `demo@example.com` / `demo-password` with three subscriptions): `python manage.py loaddata demo`.
+Subscriptions API: `GET /api/subscriptions/` and `/api/subscriptions/<id>/` (current user only).
+
 Tests:
 
 ```
