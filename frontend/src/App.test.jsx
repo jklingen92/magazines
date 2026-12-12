@@ -26,3 +26,18 @@ test('authenticated users see the protected page', async () => {
   renderAt('/')
   expect(await screen.findByText(/a@example.com/)).toBeInTheDocument()
 })
+
+test('My subscriptions page lists the user\'s subscriptions', async () => {
+  const subs = [{
+    id: 1, status: 'active', end_date: '2027-01-14',
+    magazine: { id: 1, title: 'The Weekly Gadget' },
+    address: { name: 'Demo User', line1: '1 Main St', line2: '', city: 'Springfield', region: 'IL', postal_code: '62701', country: 'US' },
+  }]
+  vi.stubGlobal('fetch', vi.fn(async (url) => new Response(
+    JSON.stringify(String(url).includes('/subscriptions/') ? subs : { id: 1, email: 'a@example.com' }), { status: 200 })))
+  renderAt('/subscriptions')
+  expect(await screen.findByText('The Weekly Gadget')).toBeInTheDocument()
+  expect(screen.getByText('active')).toBeInTheDocument()
+  expect(screen.getByText('2027-01-14')).toBeInTheDocument()
+  expect(screen.getByText(/1 Main St/)).toBeInTheDocument()
+})
