@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: magazines
+      POSTGRES_PASSWORD: magazines
+      POSTGRES_DB: magazines
+    ports:
+      # 5433 by default: other projects' Postgres already holds 5432 on this host.
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
