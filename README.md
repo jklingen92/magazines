@@ -1,0 +1,56 @@
+# Magazines
+
+Django + DRF backend (`backend/`) and Vite React + Bootstrap frontend (`frontend/`).
+Auth is email/password with Django session cookies and CSRF.
+
+Prerequisites: Python (see `.python-version`), Node (see `.nvmrc`), Docker.
+
+## Database
+
+```
+docker compose up -d db
+```
+
+Then, in the shell you run the backend from:
+
+```
+export DATABASE_URL=postgres://magazines:magazines@localhost:5432/magazines
+```
+
+If `DATABASE_URL` is unset, the backend falls back to a local `db.sqlite3` file (this is what the tests use).
+
+## Backend
+
+```
+python -m venv .venv
+. .venv/bin/activate
+cd backend
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py runserver
+```
+
+API runs on http://localhost:8000 (`/api/auth/{csrf,register,login,logout,me}/`).
+Optional: `python manage.py createsuperuser` for `/admin/`.
+
+Tests:
+
+```
+pytest
+```
+
+## Frontend
+
+```
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://localhost:5173. Vite proxies `/api` to the backend, so cookies stay same-origin.
+
+Tests:
+
+```
+npm test
+```
