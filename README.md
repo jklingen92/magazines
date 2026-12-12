@@ -14,8 +14,10 @@ docker compose up -d db
 Then, in the shell you run the backend from:
 
 ```
-export DATABASE_URL=postgres://magazines:magazines@localhost:5432/magazines
+export DATABASE_URL=postgres://magazines:magazines@localhost:5433/magazines
 ```
+
+The database listens on localhost port 5433. Set `DB_PORT` before `docker compose up` to use another port, and match it in `DATABASE_URL`.
 
 If `DATABASE_URL` is unset, the backend falls back to a local `db.sqlite3` file (this is what the tests use).
 

@@ -6,7 +6,8 @@ services:
       POSTGRES_PASSWORD: magazines
       POSTGRES_DB: magazines
     ports:
-      - "5432:5432"
+      # 5433 by default: other projects' Postgres already holds 5432 on this host.
+      - "127.0.0.1:${DB_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
